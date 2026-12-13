@@ -1,0 +1,23 @@
+BOOP & CHAT     /     Windows practice preview
+
+Want to try the eyes in the video? You can start offline.
+No board, account or key needed for steps 1–4.
+
+1   Right-click the ZIP and choose Extract All. Open the extracted folder.
+2   If needed, install Python 3.13 for Windows from python.org with Tcl/Tk.
+3   Double-click BoopAndChat.pyw. If that opens a text editor, see below.
+4   Click First wink, then Practice a wink. Compare the code with the
+    newest LOCAL line in receipts.txt. Try Expression studio or Sketch pad.
+
+Optional
+    To request a wink from ChatGPT, open SETUP.md in Notepad and follow
+    section 2 onward. Use your own dedicated practice tunnel. Keep the
+    key private. Never paste it in chat. Stop if asked for payment.
+
+If double-click does not work
+    Click the folder address bar, type powershell and press Enter.
+    Type py -3.13 practice.py and press Enter.
+    If Windows cannot find py, try python practice.py instead.
+
+This is a desktop simulator. The physical prototype is a separate build.
+No files in this download can install firmware or control a board.

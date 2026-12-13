@@ -1,0 +1,4 @@
+esptool==5.1.0
+pyserial==3.5
+Pillow==12.2.0
+PyInstaller==6.19.0

@@ -1,0 +1,88 @@
+BOOP & CHAT   /   FIRST WINK
+Private Windows x64 test build • USB • No coding or account needed
+
+This is an early, unsigned installer. It has not been tested on a spare board.
+Use a spare only. Leave your working device alone. Do not bypass a Windows
+security warning. A simulated recovery test is not a real restore test.
+
+WHAT YOU NEED
+
+• Waveshare ESP32-S3-Touch-AMOLED-1.8 V2, 16 MB flash, 8 MB PSRAM.
+  The similar 1.8 and 2.06 boards are not interchangeable. Check the packaging.
+  Only the tested partition map is accepted. Some factory boards may differ.
+• A data-capable USB cable. If the board lights up but it never appears,
+  try another cable and a direct USB port.
+• At least 64 MB free for each local backup. Plug in your laptop and keep it
+  awake. Close serial monitors. Disconnect other ESP boards.
+
+GET YOUR FIRST WINK
+
+1. Open BoopAndChat.exe and choose Set up or update a Waveshare.
+2. Hold BOOT on the board while connecting to the PC. Release BOOT once the
+   cable is in. A dark screen is normal. Wait for a COM number in the app.
+3. Confirm the printed model matches. Tick Wi-Fi for ChatGPT or leave it off for a local demo.
+4. Click Back up & install once. This authorizes replacing the existing app
+   after two complete flash reads match. Allow 15–25 minutes. Never unplug
+   during this step. A failed check stops the process.
+5. Wait for App verified. Select Open backups. Keep that entire folder private
+   and save another copy on a drive you control.
+6. Unplug the board and plug it in normally WITHOUT BOOT. Offline only, tap on
+   the display when it says Tap anywhere to wink. One eye should close for
+   a little over two seconds. This is your local screen test. It does not
+   come from ChatGPT. In offline mode you can repeat it.
+
+The USB device may appear as a headset. Windows might switch your default
+mic or speaker. Check your Sound settings. This test does not start a call,
+activate a plugin or upload a backup.
+
+IF SOMETHING GOES WRONG
+
+• Wrong layout, security or memory warning — stop. Do not erase the board,
+  disable security or try a different board profile to force a match.
+• Port busy — close serial tools, unplug for five seconds and retry BOOT.
+• Backup failed — no write starts unless both complete 16 MiB reads match.
+  Leave any incomplete folder alone and try again with a known data cable.
+• Write interrupted — preserve the backup from BEFORE that attempt. Enter
+  BOOT again. Choose Restore saved app and select that folder's backup.json.
+  This first backs up the current state again. Only use your own files.
+
+Restore replaces the app sectors touched by that install on the same board.
+It does not rewind settings, other partitions, SD cards, cloud chats or eFuses.
+Each backup has first.bin, second.bin and backup.json. Full flash images can
+contain passwords and earlier user data. Never post them to GitHub or chat.
+Open backups uses %LOCALAPPDATA%\Boop and Chat\Backups.
+
+OPTIONAL WI-FI FOR CHATGPT
+
+This is for Connect ChatGPT in the Windows installer. It is unnecessary for
+the first wink. Adding it later requires another backup and install. Use only
+a trusted private 2.4 GHz network. Credentials are stored in device flash.
+The generated pairing.json contains the device token and MAC for that install.
+Keep it secret. Wi-Fi control uses authenticated HTTP without encryption.
+Do not forward ports. Use Connect ChatGPT after installation. See START-HERE.txt.
+Online taps report events. Only your chat chooses a face. Select Draw to
+send a sketch and Notes to view saved exchanges with the gallery open.
+
+INSTALLING A LATER VERSION
+
+Use the new Windows app without flashing if its release notes say your
+board is compatible. For a firmware update, keep your old Windows app
+and the entire private backup folder from your most recent installation.
+
+1. Check the exact model. End your call, close your connection and plug
+   the board into your PC while holding BOOT. Release BOOT.
+2. Confirm the model. Choose Update at the bottom of the installer.
+   Do not choose Back up & install unless you want a fresh setup.
+3. Choose backup.json from the verified installation currently on the board.
+   The updater reads flash twice and checks the app and pairing. It reuses
+   the settings on the board. Offline installations stay offline.
+4. Wait for the verified result. Keep the new backup alongside the old one.
+   Reconnect normally and use the original plugin and tunnel. After a Wi-Fi
+   update choose the pairing.json in the NEW verified backup folder.
+5. If the tool list changed, refresh it in ChatGPT. To undo this update,
+   use Restore saved app with the NEW backup. Restore changes app sectors
+   only. It cannot undo a change the running firmware made to other data.
+
+No automatic downloads or background firmware writes. This alpha accepts
+only this build's bundled image. Hardware updates and rollback still need
+real spare-board tests.

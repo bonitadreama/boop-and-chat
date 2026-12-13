@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+set(IDF_TARGET esp32s3)
+set(ENV{IDF_COMPONENT_MANAGER} 0)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+set(PROJECT_VER "0.2.0-alpha.2")
+project(boop-chat)

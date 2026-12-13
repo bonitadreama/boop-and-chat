@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Boop &amp; Chat">
+ <title>Boop &amp; Chat — curious turquoise eyes</title>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M182 52H330Q466 52 466 183V284Q466 408 342 408H237L133 469Q116 478 119 456L128 403Q46 386 46 286V179Q46 52 182 52Z" fill="#071823" stroke="#65E9DE" stroke-width="18"/>
+  <g fill="#65E9DE">
+   <rect x="100" y="169" width="132" height="137" rx="66"/>
+   <rect x="265" y="135" width="147" height="178" rx="73.5"/>
+   <path d="M288 122Q331 80 383 110" fill="none" stroke="#65E9DE" stroke-width="13"/>
+  </g>
+  <g fill="#071A23">
+   <rect x="145" y="191" width="59" height="80" rx="29.5"/>
+   <rect x="311" y="168" width="68" height="96" rx="34"/>
+  </g>
+  <g fill="#F4FFFB">
+   <rect x="156" y="202" width="17" height="21" rx="8.5"/>
+   <rect x="323" y="181" width="18" height="23" rx="9"/>
+  </g>
+  <path d="M221 332Q254 379 289 332" stroke="#65E9DE" stroke-width="15" fill="none"/>
+  <path d="M409 120C387 93 334 54 365 26Q390 6 413 36C441 -1 493 29 465 71Q445 99 409 120Z" transform="rotate(12 413 65)" fill="#FF91B4" stroke="#071823" stroke-width="11"/>
+ </g>
+</svg>

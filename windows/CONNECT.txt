@@ -1,0 +1,124 @@
+BOOP & CHAT   /   CONNECT YOUR EXISTING CHAT
+Private Windows x64 preview   •   Start with practice
+
+No Codex, code editor or terminal needed. Leave your board unplugged for practice.
+Keep your own chat and choose any nickname or leave it blank. This name appears
+only in the wizard window. It does not edit ChatGPT or create a new persona.
+
+TRY IT OFFLINE
+
+Extract the entire ZIP and open BoopAndChat.exe. Click Try a wink.
+Explore Faces & sketch pad. Save any sketch with Export SVG before you
+close Studio. The preview is local. It never flashes or commands a board.
+
+FIRST TIME WITH CHATGPT
+
+1. Extract the ZIP. Open BoopAndChat.exe and click Connect ChatGPT on Home.
+   Skip the USB steps. Choose Connect practice without a board for one simulated wink.
+   The app is unsigned. Stop if Windows reports a security concern.
+
+2. Click Open OpenAI Tunnels. Sign in with your own account. Use Create tunnel,
+   name it Boop & Chat Practice and describe it as a private device test.
+   Pick your own Platform organization AND your own personal ChatGPT workspace.
+   Check who has access before you create it. Copy the ID starting with tunnel_
+   into the wizard. Keep this tunnel dedicated to practice.
+   https://platform.openai.com/settings/organization/tunnels
+
+3. Click Open OpenAI API keys. Use the same organization and your own project.
+   Create a dedicated restricted secret key with only Tunnels Read + Use.
+   Save it in a password manager. Paste it into the masked box, then Connect.
+   Optional on a private Windows login only — tick Remember my connection
+   before connecting. The first successful practice or board catalog receipt
+   saves or replaces that mode's tunnel ID and key with Windows DPAPI under
+   %LOCALAPPDATA%\Boop and Chat\Connections. Apps running as you can also
+   decrypt these details. Leaving it unchecked keeps any previous save.
+   Clear the clipboard and clipboard history. Keep the app running.
+   https://platform.openai.com/settings/organization/api-keys
+
+   The included OpenAI tunnel client uses this key to authenticate. The wizard
+   does not request model inference. Availability and billing can change.
+   Pause at a payment screen or if restricted permissions are unavailable.
+   No admin keys. Never send a secret key to ChatGPT, GitHub or a helper.
+
+4. Click Open ChatGPT Plugins. Check the account. Choose Add, then Add custom
+   MCP server. Name it Boop & Chat Practice. For Connection choose Tunnel.
+   Click Copy tunnel ID in the wizard and paste it into the Tunnel field.
+   For this personal tunnel only, select No authentication for the extra
+   sign-in. Review the warning and tools. Only approve if you trust them.
+   Create and enable your private plugin. No public listing is needed.
+   https://chatgpt.com/plugins
+
+5. Choose Test in my existing chat. Copy the test request. In ChatGPT, open
+   your chat, select the plugin from the tools menu and send the request.
+   Compare the full receipt in the app with the reply. A match confirms a
+   practice request reached this PC. Nothing moves on a real board.
+
+WHEN YOU HAVE A SPARE BOARD
+
+Read USB-TEST.txt first. Use the Wi-Fi option during installation.
+When the eyes are resting, tap Settings at the bottom of the board.
+Wait for the Wi-Fi address. The bridge can say Waiting until you connect.
+Choose Connect ChatGPT on the PC, then Connect my board.
+Enter the address from Settings on your own board. Choose pairing.json
+from that install's verified backup folder. Never guess the address. The
+board gets its pairing token over unencrypted HTTP. Use trusted Wi-Fi only.
+Never expose it through port forwarding. Keep the entire backup private.
+
+Repeat steps 2–5 using a DIFFERENT tunnel and plugin called Boop & Chat.
+The local app polls the board and keeps a temporary event database. Start
+with list_expressions. Compare its receipt, then choose Allow faces, sensors
+and drawings only if the IDs match. The plugin can now request faces and read
+recent taps and motion-inferred pickups, including events buffered earlier.
+Copy the wink request. Look for a completed face ACK in the app. A queued
+command alone is insufficient. USB voice audio is separate. Try text first.
+
+DRAW AND KEEP A REPLY
+
+1. Use the Wi-Fi build. Refresh your plugin tools if you already had a
+   previous version. Check for read_drawing and draw_reply. The plugin
+   can read sketches you deliberately send while the page stays open.
+2. After you enable tools, open Touch Notes gallery in this wizard.
+   On the board tap Draw, sketch with a finger, then tap Send. Keep the
+   page open. Send makes this page available to your chat for two minutes.
+3. Use Copy drawing request in the wizard. Paste it in your own chat.
+   The board must display the reply before the tool can confirm success.
+4. Tap Save on the reply to keep both drawings. Wait for Saved, then Close.
+   Windows stores the collection separately for each paired board under
+   %LOCALAPPDATA%\Boop and Chat\Touch Notes. The drawing payloads use
+   Windows user encryption. Programs running as you can decrypt them.
+   Keep PNG exports separately if you plan to move or reinstall Windows.
+5. With the gallery open, tap Notes above the eyes. Tap the picture to flip
+   sides. Replay retraces the points. Prev and Next appear for multiple notes.
+   Saved pages stay outside the plugin. Chat history may retain sent sketches.
+
+STOP AND RETURN
+
+Click Stop connection or close the wizard. This ends this PC session.
+A face already sent may finish. Your plugin, tunnel and key stay in your
+accounts. To return, reopen the wizard in the same mode. If you saved the
+connection, choose Reconnect with saved details. For board mode choose the
+pairing file and check the address first. Forget saved connection removes
+only this mode's local copy. Otherwise reuse the ID and
+key, then skip to Test in my existing chat. Check the board address again.
+To retire the setup, remove the plugin, revoke its dedicated key and remove
+its tunnel. Revoke an exposed key immediately.
+
+IF YOU GET STUCK
+
+• Missing workspace or Tunnel option? Check account and workspace access.
+  Creating a tunnel requires Tunnels Read + Manage. Using it needs Read + Use.
+• Sign-in failed (401)? Use the full active project key, never a masked
+  preview. For a saved connection choose Use different details. Enter the
+  same tunnel ID and corrected key. Tick Remember to replace the old save
+  once a receipt arrives. Avoid deleting the plugin.
+• Tunnel limited (429)? Wait for polling to recover before retrying.
+• Waiting for the tunnel? Check internet, key permissions and tunnel
+  ID. Stop and reconnect. Keep any firewall protections in place.
+• Tool list requested means discovery only. No receipt? Select the matching
+  plugin in a text chat and try the copied request. Check for approval prompts.
+• Board check failed? Check power, Wi-Fi, the address in Settings and the pairing file.
+  An offline USB install has no pairing file. Practice works without one.
+• Never send your key, pairing file, flash images or private chat as a bug report.
+
+OpenAI guide
+https://developers.openai.com/api/docs/guides/secure-mcp-tunnels
