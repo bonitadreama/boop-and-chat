@@ -8,6 +8,7 @@ import tkinter as tk
 from tkinter import messagebox, filedialog, ttk
 import engine as e
 from wizard import Wizard
+import signin
 
 BG='#0b1721'
 PANEL='#142936'
@@ -338,5 +339,7 @@ if __name__=='__main__':
         sys.exit(0)
     else:
         app=tk.Tk()
-        Window(app)
+        window=Window(app)
+        if signin.FLAG in sys.argv:
+            window.wizard()
         app.mainloop()

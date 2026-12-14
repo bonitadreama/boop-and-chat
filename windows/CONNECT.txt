@@ -11,6 +11,17 @@ Extract the entire ZIP and open BoopAndChat.exe. Click Try a wink.
 Explore Faces & sketch pad. Save any sketch with Export SVG before you
 close Studio. The preview is local. It never flashes or commands a board.
 
+OPTIONAL WINDOWS SIGN-IN
+
+In the packaged Windows app choose Connect ChatGPT. Scroll down and tick
+Open wizard at sign-in. Leave the app in that folder. Next time you sign
+in to this Windows account the wizard will open. You still choose when to
+connect, check the board receipt and allow access. No call starts.
+
+The option is off by default. Untick it before moving or deleting the app.
+If Windows has disabled startup for the app, check Settings > Apps > Startup.
+Only the program path and the --open-wizard flag go in the sign-in entry.
+
 FIRST TIME WITH CHATGPT
 
 1. Extract the ZIP. Open BoopAndChat.exe and click Connect ChatGPT on Home.

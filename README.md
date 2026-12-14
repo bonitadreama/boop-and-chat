@@ -34,6 +34,8 @@ Only the **Waveshare ESP32-S3-Touch-AMOLED-1.8 V2** with the supported partition
 
 ## Find the board address
 
+**Optional on Windows builds from the main branch.** In the packaged app choose **Connect ChatGPT → Open wizard at sign-in**. It's off by default. You still choose when to connect and grant access. Untick it before moving the app. The offline practice lesson and the original alpha tag are unchanged.
+
 On a Wi-Fi build, tap **Settings** below the resting eyes. Enter the **Wi-Fi address** in the Windows wizard. **Waiting** is normal before the bridge connects. Tap **Back** to hide the address. Settings also closes after one minute or when a face arrives. You never need to type a Wi-Fi password on the touchscreen.
 
 **Draw** and **Notes** have extra room around their edges. Tap across the middle of the screen for boops. The top and bottom strips are for controls while the eyes rest.

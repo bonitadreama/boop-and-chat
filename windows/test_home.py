@@ -31,6 +31,22 @@ class Landing(TestCase):
         self.candidates.assert_not_called()
         self.Board.assert_not_called()
 
+    def test_signin_shows_wizard_without_connecting(self):
+        with patch.object(wizard.sys,'frozen',True,create=True), \
+             patch.object(wizard.signin,'current',return_value=None), \
+             patch.object(wizard.signin,'configure') as save, \
+             patch.object(wizard,'Connection') as connect:
+            w=wizard.Wizard(self.root,hidden=True)
+            box=next(c for c in w.body.winfo_children() if isinstance(c,tk.Checkbutton))
+            save.assert_not_called()
+            box.invoke()
+            save.assert_called_once_with(True)
+            box.invoke()
+            save.assert_called_with(False)
+            connect.assert_not_called()
+            self.candidates.assert_not_called()
+            w.win.destroy()
+
     def test_locked_without_device_and_clear_fields(self):
         self.ui.install_page()
         self.ui.online.set(True)

@@ -1,5 +1,9 @@
 # Boop & Chat release history
 
+## Unreleased
+
+* Windows builders can opt in to opening the connection wizard at sign-in. The launcher leaves the tunnel disconnected until you connect. No firmware update or plugin refresh is needed.
+
 ## 0.2.0-alpha.2 · Local source candidate
 
 This is the first combined source tree. The practice lesson still runs on its own. No update is needed on an existing device to try the simulator.

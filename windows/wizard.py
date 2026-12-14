@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Beginner connection flow, independent of USB operations."""
-import queue, threading, tkinter as tk, webbrowser
+import queue, threading, tkinter as tk, webbrowser, sys
+import signin
 from tkinter import filedialog
 from pathlib import Path
 import engine
@@ -79,6 +80,31 @@ class Wizard:
         self.text('Already installed with Wi-Fi?',GOLD,11,True)
         self.text('Use your own board’s address and pairing file. This wizard never flashes a board.')
         self.button('Connect my board',lambda:self.mode(True))
+        if getattr(sys,'frozen',False):
+            self.signin_option()
+
+    def signin_option(self):
+        self.text('Windows sign-in',GOLD,11,True)
+        try:
+            saved=signin.current()
+            line=signin.command()
+        except (OSError,ValueError):
+            self.text('Sign-in launch is unavailable for this copy of the app.')
+            return
+        if saved is not None and saved!=line:
+            self.text('Another copy has a sign-in entry. Turn it off there first.')
+            return
+        self.text('Open this wizard when you sign in. You still choose when to connect and which tools to allow.')
+        enabled=tk.BooleanVar(self.win,saved==line)
+        def toggle():
+            try:
+                signin.configure(enabled.get())
+            except (OSError,ValueError):
+                enabled.set(not enabled.get())
+                messagebox.showerror('Sign-in setting','Could not change Windows startup. Check permissions and other copies of the app.',parent=self.win)
+        tk.Checkbutton(self.body,text='Open wizard at sign-in',variable=enabled,command=toggle,
+                       bg=BG,fg=INK,selectcolor=PANEL,activebackground=PANEL,
+                       activeforeground=INK,font=('Segoe UI',11)).pack(anchor='w',pady=5)
         self.button('Back to home',self.close)
 
     def mode(self,hardware):
