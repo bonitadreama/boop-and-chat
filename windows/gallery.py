@@ -1,12 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Touch Notes desktop viewer and local board service."""
-from pathlib import Path
+"""Touch Notes desktop viewer. The active session handles board requests."""
 import datetime as dt
-import sys, threading, queue, os
+import sqlite3
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from PIL import Image,ImageDraw,ImageTk
-from kitlink.vault import Vault,Link,lines,COLORS,HOME
+from kitlink.vault import Vault,board_folder,lines,COLORS
 
 NAVY='#101923'
 PAPER='#122935'
@@ -38,9 +37,9 @@ def render(wire,color,side,count=192):
     return image.resize((side,side),Image.Resampling.LANCZOS)
 
 class Gallery:
-    def __init__(self,w,cfg):
-        self.cfg=cfg
-        vault=Vault(HOME / cfg['mac'].replace(':',''))
+    def __init__(self,w,endpoint):
+        self.endpoint=endpoint
+        vault=Vault(board_folder(endpoint.device.config()))
         self.w=w
         self.vault=vault
         self.timer=None
@@ -82,34 +81,23 @@ class Gallery:
         for b in (self.play,self.flip,self.export):
             b.config(state='disabled')
         self.reload()
-        self.events=queue.Queue()
-        self.stop=threading.Event()
         w.protocol('WM_DELETE_WINDOW',self.close)
-        threading.Thread(target=self.worker,daemon=True).start()
         self.check()
 
     def close(self):
-        self.stop.set()
         self.w.destroy()
 
-    def worker(self):
-        link=Link(self.cfg)
-        while not self.stop.is_set():
-            try:
-                action=link.step(self.vault)
-                self.events.put(('Board connected',action))
-            except Exception:
-                self.events.put(('Check board or Wi-Fi',None))
-            self.stop.wait(.85)
-
     def check(self):
-        if self.stop.is_set():return
-        while not self.events.empty():
-            state,action=self.events.get()
-            self.status.config(text=state,fg=MINT if state=='Board connected' else DIM)
-            if action=='saved' or self.ids!=self.vault.numbers():
+        state=self.endpoint.notes_status
+        try:
+            if self.ids!=self.vault.numbers():
                 self.reload()
-        self.w.after(250,self.check)
+        except (OSError,sqlite3.Error,ValueError):
+            state='retrying'
+        message={'ready':'Board connected','waiting':'Waiting for board',
+                 'retrying':'Check Wi-Fi or storage'}
+        self.status.config(text=message[state],fg=MINT if state=='ready' else DIM)
+        self.w.after(1000,self.check)
 
     def reload(self):
         self.ids=self.vault.numbers()

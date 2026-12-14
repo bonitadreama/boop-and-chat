@@ -272,7 +272,7 @@ class Wizard:
         self.live.endpoint.allowed.set()
         self.page(4,'Ready for a wink')
         self.text(self.status,MINT)
-        self.text('Faces, sensors and shared drawings are on for this session. Keep this app open. USB audio is separate.')
+        self.text('Keep this app open for faces, sensors and drawings. Save and Replay work with the gallery closed. USB audio is separate.')
         prompt='Use Boop & Chat to wink once. Tell me the ack_event_id only if animation_complete is true.'
         self.text(prompt,INK)
         self.button('Copy wink request',lambda:self.copy(prompt),True)
@@ -301,7 +301,7 @@ class Wizard:
                 return
         from gallery import Gallery
         w=tk.Toplevel(self.win)
-        try:self.gallery=Gallery(w,self.live.endpoint.device.config())
+        try:self.gallery=Gallery(w,self.live.endpoint)
         except Exception:
             w.destroy()
             self.label.set('Could not open the collection. Check Windows storage.')

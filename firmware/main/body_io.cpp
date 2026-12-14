@@ -164,21 +164,48 @@ static void sound_task(void*){
     portENTER_CRITICAL(&mux);state.usb_ready=usb_ok;portEXIT_CRITICAL(&mux);
     Sound request{};int16_t samples[480];
     int applied_usb_level=-1;bool applied_usb_mute=true;
+    bool primed=false;
+    int64_t last_write=0;
+    int previous=0;
     for(;;){
-        if(xStreamBufferBytesAvailable(usb_buffer)>=480){
+        // Start with three 10 ms blocks. Drain short sounds after input pauses.
+        const auto available=xStreamBufferBytesAvailable(usb_buffer);
+        portENTER_CRITICAL(&mux);
+        const auto age=now()-usb_contact;
+        portEXIT_CRITICAL(&mux);
+        if(available>=1440 || (available>=480 && age>=12))primed=true;
+        if(primed && available>=480){
             auto count=xStreamBufferReceive(usb_buffer,samples,480,0);
             portENTER_CRITICAL(&mux);bool fresh=now()-usb_contact<200;auto level=std::min(usb_level,usb_limit);bool muted=usb_muted;portEXIT_CRITICAL(&mux);
             if(fresh){
                 if(applied_usb_level!=int(level))esp_codec_dev_set_out_vol(speaker,level);
                 if(applied_usb_level<0 || applied_usb_mute!=muted)esp_codec_dev_set_out_mute(speaker,muted);
                 applied_usb_level=level;applied_usb_mute=muted;
+                unsigned step=0;
+                for(size_t i=0;i<count/sizeof(int16_t);++i){
+                    if(last_write || i)step=std::max(step,unsigned(std::abs(int(samples[i])-previous)));
+                    previous=samples[i];
+                }
                 usb_audio_reference(samples,count/sizeof(int16_t),muted || level==0);
                 bool ok=esp_codec_dev_write(speaker,samples,count)==ESP_CODEC_DEV_OK;
-                portENTER_CRITICAL(&mux);if(ok)++state.usb_packets;else ++state.audio_errors;portEXIT_CRITICAL(&mux);
+                const auto stamp=esp_timer_get_time();
+                portENTER_CRITICAL(&mux);
+                if(ok)++state.usb_packets;else ++state.audio_errors;
+                if(last_write){
+                    state.usb_gap_us=std::max(state.usb_gap_us,unsigned(stamp-last_write));
+                    state.usb_max_step=std::max(state.usb_max_step,step);
+                }else{
+                    state.usb_gap_us=0;
+                    state.usb_max_step=step;
+                }
+                state.usb_pending=available;
+                portEXIT_CRITICAL(&mux);
+                last_write=stamp;
             }
             continue;
         }
         if(status().usb_streaming){vTaskDelay(pdMS_TO_TICKS(1));continue;}
+        primed=false;last_write=0;
         applied_usb_level=-1;
         // Discard a final partial USB block once the stream expires.
         xStreamBufferReceive(usb_buffer,samples,sizeof(samples),0);

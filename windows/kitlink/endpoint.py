@@ -41,6 +41,7 @@ class Endpoint:
         self.lock=threading.Lock()
         self.device=None
         self.host=None
+        self.notes_status='waiting'
         self.db=Path(folder)/'bridge.sqlite'
         if cfg:
             with open_db(self.db) as db:
@@ -118,6 +119,28 @@ class Endpoint:
             tools.session.reset(ctx)
             self.lock.release()
 
+    def notes_allowed(self):
+        return self.device is not None and self.allowed.is_set() and not self.closed.is_set()
+
+    def serve_notes(self):
+        # One local worker per paired session, independent of the viewer and MCP calls.
+        from .vault import Link, Vault, board_folder
+        link=Link(self.device.config())
+        vault=None
+        while not self.closed.is_set():
+            try:
+                if self.notes_allowed() and self.device.status()['hardware_connected']:
+                    if vault is None:
+                        vault=Vault(board_folder(link.config()))
+                    link.step(vault,self.notes_allowed)
+                    self.notes_status='ready'
+                else:
+                    self.notes_status='waiting'
+            except Exception:
+                # Keep the board request pending. Never log drawing data or credentials.
+                self.notes_status='retrying'
+            self.closed.wait(2 if self.notes_status=='retrying' else .85)
+
     def start(self):
         path='/mcp/'+secrets.token_urlsafe(32)
         endpoint=self
@@ -155,6 +178,8 @@ class Endpoint:
         if self.device:
             self.poller=threading.Thread(target=self.device.run,daemon=True)
             self.poller.start()
+            self.notes_worker=threading.Thread(target=self.serve_notes,daemon=True,name='touch-notes')
+            self.notes_worker.start()
         return 'http://'+self.host.authority+path
 
     def stop(self):
@@ -165,3 +190,4 @@ class Endpoint:
             self.host.shutdown()
             self.host.server_close()
         if hasattr(self,'poller'):self.poller.join(3)
+        if hasattr(self,'notes_worker'):self.notes_worker.join(5)

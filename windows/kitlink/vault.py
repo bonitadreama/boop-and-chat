@@ -33,6 +33,9 @@ def token(value):
         raise ValueError('ID')
     return value
 
+def board_folder(cfg):
+    return HOME / cfg['mac'].replace(':','')
+
 class Vault:
     def __init__(self,folder):
         folder.mkdir(parents=True,exist_ok=True)
@@ -95,16 +98,18 @@ class Link(DeviceLink):
     def config(self):
         return self.cfg
 
-    def step(self,vault):
+    def step(self,vault,allowed=lambda:True):
+        if not allowed():return
         cfg=self.config()
         if not cfg:
             raise ConnectionError
         q=self.request(cfg,'/notes')
         if q.get('mac')!=cfg['mac'] or not q.get('boot_id'):
             raise ValueError('Identity')
-        if q['action']=='idle':
+        if q['action']=='idle' or not allowed():
             return
         response=vault.respond(q)
+        if not allowed():return
         if self.request(cfg,'/notes',response).get('ok') is not True:
             raise ValueError('Expired')
         return response['action']

@@ -11,6 +11,8 @@
 #include "esp_netif.h"
 #include "esp_random.h"
 #include "esp_timer.h"
+extern "C" uint32_t boop_spk_lost(void);
+extern "C" uint32_t boop_spk_stale(void);
 #include "esp_wifi.h"
 #include "nvs_flash.h"
 #include "cJSON.h"
@@ -115,6 +117,11 @@ static esp_err_t state_handler(httpd_req_t *r) {
     cJSON_AddBoolToObject(hardware,"usb_audio_streaming",sensors.usb_streaming);
     cJSON_AddNumberToObject(hardware,"usb_audio_packets_written",sensors.usb_packets);
     cJSON_AddNumberToObject(hardware,"usb_audio_dropped_bytes",sensors.usb_dropped_bytes);
+    cJSON_AddNumberToObject(hardware,"usb_rx_lost_bytes",boop_spk_lost());
+    cJSON_AddNumberToObject(hardware,"usb_gap_us",sensors.usb_gap_us);
+    cJSON_AddNumberToObject(hardware,"usb_max_step",sensors.usb_max_step);
+    cJSON_AddNumberToObject(hardware,"usb_pending",sensors.usb_pending);
+    cJSON_AddNumberToObject(hardware,"usb_rx_stale_bytes",boop_spk_stale());
     cJSON_AddNumberToObject(hardware,"usb_host_volume",sensors.usb_host_volume);
     cJSON_AddNumberToObject(hardware,"usb_volume_limit",sensors.usb_volume_limit);
     cJSON_AddNumberToObject(hardware,"usb_effective_volume",sensors.usb_effective_volume);

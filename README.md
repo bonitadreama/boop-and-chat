@@ -44,7 +44,7 @@ On a Wi-Fi build, tap **Settings** below the resting eyes. Enter the **Wi-Fi add
 
 * **A wink.** Ask your chat to use Boop & Chat to wink for three seconds and report the board's acknowledgement. A practice receipt only proves a simulated request.
 * **A silent knock.** Ask it to wait once for a fresh touch and choose an expression if one arrives. Tap while the tool is waiting. A new tap alone won't start a chat turn. An inferred pickup can also be a bump.
-* **Touch Notes.** Tap **Draw**, sketch, then **Send**. Leave the page open and ask the chat to read it and draw a reply within two minutes. Choose **Save** to keep the exchange on your PC. With the gallery open, choose **Notes** on the board to replay it.
+* **Touch Notes.** Tap **Draw**, sketch, then **Send**. Leave the page open and ask the chat to read it and draw a reply within two minutes. Tap **Save** and wait for **Saved** to keep both drawings on your PC. Tap **Notes** on the board to replay them. On the main branch, keep the connected Windows wizard open with tools enabled. The gallery window is optional. On the original alpha.2 release, keep the gallery open too.
 
 In connected mode the board reports events. The chat chooses whether to send a face. The offline tap-to-wink demo is deliberately local.
 

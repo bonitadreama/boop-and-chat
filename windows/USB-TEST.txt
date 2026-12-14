@@ -61,7 +61,8 @@ The generated pairing.json contains the device token and MAC for that install.
 Keep it secret. Wi-Fi control uses authenticated HTTP without encryption.
 Do not forward ports. Use Connect ChatGPT after installation. See START-HERE.txt.
 Online taps report events. Only your chat chooses a face. Select Draw to
-send a sketch and Notes to view saved exchanges with the gallery open.
+send a sketch and Notes to view saved exchanges with the wizard connected
+and tools enabled. The gallery window can stay closed.
 
 INSTALLING A LATER VERSION
 

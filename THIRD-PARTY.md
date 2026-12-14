@@ -6,6 +6,8 @@ GPLv3 allows paid distribution. People who distribute covered modified software 
 
 ## Included upstream material
 
+* **USB speaker queue.** The [USB audio driver override](firmware/overrides/espressif__usb_device_uac/usb_device_uac.c) modifies Espressif's driver to queue playback blocks and count lost or stale audio. It retains the [upstream license](firmware/overrides/espressif__usb_device_uac/LICENSE).
+
 The board support package comes from [Waveshare-ESP32-components at 30d0ac3](https://github.com/waveshareteam/Waveshare-ESP32-components/tree/30d0ac3b8b6b27ebd402c5852819cbe0dab92749/bsp/esp32_s3_touch_amoled_1_8). Our starting point was a locally modified checkout of [OpenAI's board preparation script at ab9a8c9](https://github.com/openai/openai-live-esp32/blob/ab9a8c9f7c8059b7ef4ca82d7691466465139b90/tools/prepare_voice.py). The prepared panel source and display header carry OpenAI's modification notices. Our changes include explicit CMake dependencies and enabling both directions on the audio codec. See the [upstream notice](licenses/openai-live-esp32-NOTICE.txt) for context. Its references to the Live SDK, transport and fonts describe the upstream project. Those packages are not part of our copied board directory.
 
 * **firmware/components/board** — Waveshare ESP32-S3-Touch-AMOLED-1.8 BSP v2.0.3, based on the board support used in OpenAI's [openai-live-esp32](https://github.com/openai/openai-live-esp32). [Apache-2.0](firmware/components/board/LICENSE). Boop & Chat makes build requirements explicit for local component resolution. The upstream board README describes other variants which this installer does not support.

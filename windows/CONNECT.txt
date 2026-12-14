@@ -88,7 +88,8 @@ DRAW AND KEEP A REPLY
 1. Use the Wi-Fi build. Refresh your plugin tools if you already had a
    previous version. Check for read_drawing and draw_reply. The plugin
    can read sketches you deliberately send while the page stays open.
-2. After you enable tools, open Touch Notes gallery in this wizard.
+2. After you enable tools, leave this wizard connected. You can close
+   the Touch Notes gallery. Open it to browse or export pictures.
    On the board tap Draw, sketch with a finger, then tap Send. Keep the
    page open. Send makes this page available to your chat for two minutes.
 3. Use Copy drawing request in the wizard. Paste it in your own chat.
@@ -98,9 +99,12 @@ DRAW AND KEEP A REPLY
    %LOCALAPPDATA%\Boop and Chat\Touch Notes. The drawing payloads use
    Windows user encryption. Programs running as you can decrypt them.
    Keep PNG exports separately if you plan to move or reinstall Windows.
-5. With the gallery open, tap Notes above the eyes. Tap the picture to flip
+5. Tap Notes above the eyes. Tap the picture to flip
    sides. Replay retraces the points. Prev and Next appear for multiple notes.
    Saved pages stay outside the plugin. Chat history may retain sent sketches.
+   If Saving stalls, keep the page open. Check the PC is awake, the
+   wizard is connected and you allowed tools. The request lasts two
+   minutes. Older boards may still mention opening the gallery.
 
 STOP AND RETURN
 

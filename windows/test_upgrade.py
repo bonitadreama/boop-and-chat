@@ -78,6 +78,45 @@ class Upgrade(unittest.TestCase):
             self.assertTrue(content(call('draw_reply',drawing_id='b'*32,strokes=[[[0,0],[100,100]]]))['display_confirmed'])
             self.assertEqual(content(call('read_drawing'))['strokes'],[])
 
+    def test_background_notes(self):
+        import threading
+        cfg=dict(url='http://10.0.0.2',mac='11:22:33:44:55:66')
+        identity=dict(mac=cfg['mac'],boot_id='c'*16)
+        saved=threading.Event()
+        replayed=threading.Event()
+        answers=[]
+        def request(config,path,data=None):
+            if path=='/state':
+                return dict(identity,device='elias-eyes',oldest_seq=1,events=[],protocol_version=3,expressions=['wink'])
+            if data:
+                answers.append(data)
+                if data['action']=='saved':saved.set()
+                if data['action']=='page':replayed.set()
+                return dict(ok=True)
+            if not saved.is_set():
+                return dict(identity,action='save',request_id='a'*32,drawing_id='b'*32,
+                            reply_id='c'*32,answer='0000ffff',mine='1234',color='gold')
+            return dict(identity,action='view',index=0,request_id='d'*32)
+        with patch('kitlink.vault.HOME',self.root),patch.object(DeviceLink,'request',side_effect=request):
+            ep=Endpoint(self.root,cfg,lambda *x:None)
+            try:
+                ep.start()
+                self.assertFalse(saved.wait(1))
+                ep.allowed.set()
+                self.assertTrue(replayed.wait(5))
+                self.assertEqual(answers[1]['answer'],'0000ffff')
+                self.assertEqual(answers[1]['mine'],'1234')
+                self.assertEqual(Vault(self.root/'112233445566').numbers(),[1])
+            finally:
+                ep.stop()
+            self.assertFalse(ep.notes_worker.is_alive())
+
+    def test_notes_revoked_during_read(self):
+        link=Link(dict(mac='test'))
+        with patch.object(link,'request',return_value=dict(mac='test',boot_id='a',action='view')) as request:
+            link.step(None,iter([True,False]).__next__)
+            self.assertEqual(request.call_count,1)
+
     def test_gallery(self):
         vault=Vault(self.root)
         cfg=dict(mac='00:11:22:33:44:55')

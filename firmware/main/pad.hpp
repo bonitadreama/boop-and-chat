@@ -99,11 +99,11 @@ static void draw(lv_layer_t *l) {
         if(number) {
             text(l,28,49,140,stamp,muted);
             text(l,155,49,190,!mine.count?"Reply":own?"Yours / tap to flip":"Reply / tap to flip",face::gold);
-        } else text(l,0,49,368,request_id[0]?"Open Touch Notes on PC":"No saved notes yet",muted);
+        } else text(l,0,49,368,request_id[0]?"Connect Boop & Chat on PC":"No saved notes yet",muted);
     } else {
     text(l,0,23,368,edit?"Sketchbook":reply?"Reply":"Shared sketch",face::white,true);
     text(l,0,51,368,edit?(full?"Page full - undo or send":"Private until you send"):
-         reply?(number?"Saved on PC":request_id[0]?"Saving - keep PC gallery open":"Save keeps both drawings"):"Ask your chat to look",edit?muted:face::gold);
+         reply?(number?"Saved on PC":request_id[0]?"Saving - keep bridge connected":"Save keeps both drawings"):"Ask your chat to look",edit?muted:face::gold);
     }
     if(archive) reply=!own;
     face::box(l,left-5,top-5,size+10,size+10,14,paper);

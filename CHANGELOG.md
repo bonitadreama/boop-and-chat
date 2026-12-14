@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Touch Notes now handles Save and Replay during an authorized Windows connection, even with the gallery closed. Saving still requires a tap. Rebuild the Windows app for this change. Existing Touch Notes firmware works.
+* Experimental USB playback update. The firmware queues incoming speaker data and starts playback with a small buffer to reduce crackling. Rebuild and install the board app for this part. Volume settings are unchanged. Test sustained speech and music on your own hardware before relying on it.
+
 * Windows builders can opt in to opening the connection wizard at sign-in. The launcher leaves the tunnel disconnected until you connect. No firmware update or plugin refresh is needed.
 
 ## 0.2.0-alpha.2 · Local source candidate
